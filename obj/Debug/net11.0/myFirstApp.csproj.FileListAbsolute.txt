@@ -1,0 +1,16 @@
+/home/jayeshn/Documents/myFirstApp/bin/Debug/net11.0/myFirstApp
+/home/jayeshn/Documents/myFirstApp/bin/Debug/net11.0/myFirstApp.deps.json
+/home/jayeshn/Documents/myFirstApp/bin/Debug/net11.0/myFirstApp.runtimeconfig.json
+/home/jayeshn/Documents/myFirstApp/bin/Debug/net11.0/myFirstApp.runtimeconfig.dev.json
+/home/jayeshn/Documents/myFirstApp/bin/Debug/net11.0/myFirstApp.dll
+/home/jayeshn/Documents/myFirstApp/bin/Debug/net11.0/myFirstApp.pdb
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.GeneratedMSBuildEditorConfig.editorconfig
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.AssemblyInfoInputs.cache
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.AssemblyInfo.cs
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.csproj.CoreCompileInputs.cache
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.dll
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/refint/myFirstApp.dll
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.pdb
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.genruntimeconfig.cache
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/ref/myFirstApp.dll
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.csproj.Up2Date
