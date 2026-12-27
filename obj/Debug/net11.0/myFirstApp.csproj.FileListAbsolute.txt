@@ -14,3 +14,4 @@
 /home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.genruntimeconfig.cache
 /home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/ref/myFirstApp.dll
 /home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.csproj.Up2Date
+/home/jayeshn/Documents/myFirstApp/obj/Debug/net11.0/myFirstApp.sourcelink.json

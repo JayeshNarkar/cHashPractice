@@ -1,4 +1,7 @@
-﻿namespace myFirstApp
+﻿using System.Diagnostics;
+using System.Text.Json;
+
+namespace myFirstApp
 {
     public class Book(string title, string author, bool available = true)
     {
@@ -151,10 +154,24 @@
     public static class StringExtensions
     {
         public static int WordCount(this string text) => text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
-    }
+    }    
     class Program
     {
-        static void Main(string[] args)
+        static async Task<String> MakeAsAsync(string item, int seconds)
+        {
+            await Task.Delay(seconds*1000);
+            return $"{item} is ready";
+        }
+        static bool IsPrime(int n)
+        {
+            for (int d = 2; d * d <= n; d++)
+                if (n % d == 0) return false;
+            return true;
+        }
+        public record Book(string Title, string Author, int Year);
+        public record Parcel(double Weight, bool Express);
+
+        static async Task Main(string[] args)
         {
             Console.WriteLine("Hello, from practice!\n");
                         
@@ -280,21 +297,163 @@
             // }
 
 
-            var contacts = new List<Contact>
+            // var contacts = new List<Contact>
+            // {
+            //     new("   Asha    Rani Patil", "98765 43210"),
+            //     new("Ravi Kumar", null)
+            // };
+
+            // var cards = contacts.Select( c => new
+            // {
+            //     Name = c.Name.Trim(),
+            //     Phone = c.Phone ?? "N/A",
+            //     Words = c.Name.WordCount()
+            // });
+
+            // foreach (var card in cards)
+            //     Console.WriteLine($"{card.Name} | {card.Phone} | {card.Words} words");
+
+            // var watch = Stopwatch.StartNew();
+
+            // Console.WriteLine(await MakeAsAsync("Coffee",1));
+            // Console.WriteLine(await MakeAsAsync("Toast",2));
+            // Console.WriteLine(await MakeAsAsync("Eggs",3));
+
+            // Console.WriteLine($"Sequential: {watch.Elapsed.TotalSeconds:F1}s\n"); // 6s
+
+            // watch.Restart();
+
+            // Task<string> coffee = MakeAsAsync("Coffee",1);
+            // Task<string> toast = MakeAsAsync("Toast",2);
+            // Task<string> eggs = MakeAsAsync("Eggs",3);
+
+            // string[] result = await Task.WhenAll(coffee, toast, eggs); // 3s
+
+            // foreach (var item in result) Console.WriteLine(item);
+
+            // Console.WriteLine($"Concurrent: {watch.Elapsed.Seconds:F1}s");            
+            // // Delay is a non-blocking timer. Thread.Sleep would freeze the thread.
+
+            
+            // const int limit = 100_000;
+            // var timer = Stopwatch.StartNew();
+
+            // int normal = 0; 
+            // for (int i = 2; i < limit; i++)
+            //     if(IsPrime(i)) normal++;
+            // Console.WriteLine($"Normal Time: {timer.Elapsed.Milliseconds}ms");
+            // timer.Restart();
+            
+            // int unsafeCount = 0;
+            // Parallel.For(2, limit, i =>
+            // {
+            //    if(IsPrime(i)) unsafeCount++; 
+            // });
+            // Console.WriteLine($"Unsafe Time: {timer.Elapsed.Milliseconds}ms");
+            // timer.Restart();
+
+            // int safeCount = 0;
+            // Parallel.For(2, limit, i =>
+            // {
+            //    if(IsPrime(i)) Interlocked.Increment(ref safeCount); 
+            // });
+            // Console.WriteLine($"Safe Time: {timer.Elapsed.Milliseconds}ms");
+            // timer.Restart();
+
+            // int fromTask = await Task.Run(() =>
+            // {
+            //     int count = 0;
+            //     for (int i = 2; i < limit; i++)
+            //         if(IsPrime(i)) count++;
+            //     return count;
+            // });
+            // Console.WriteLine($"FromTask Time: {timer.Elapsed.Milliseconds}ms");
+            // timer.Restart();
+
+            // Console.WriteLine($"Normal: {normal}");
+            // Console.WriteLine($"Unsafe: {unsafeCount}");
+            // Console.WriteLine($"Safe: {safeCount}");
+            // Console.WriteLine($"FromTask: {fromTask}");
+
+
+            // string[] lines =
+            // {
+            //     "INFO Server started",
+            //     "ERROR Database not reachable",
+            //     "INFO Retrying",
+            //     "INFO Connected",
+            //     "ERROR Request timed out"
+            // };
+            
+            // File.WriteAllLines("app.log",lines); // creates or overwrites
+
+            // try
+            // {
+            //     using var reader = new StreamReader("app.log");
+            //     using var writer = new StreamWriter("errors.logs");
+
+            //     string? line;
+            //     while ((line = reader.ReadLine()) != null)
+            //     {
+            //         if(line.StartsWith("ERROR")) writer.WriteLine(line);
+            //     }
+            // }
+            // catch (IOException ex)
+            // {
+            //     Console.WriteLine($"File problem: {ex.Message}");
+            // }
+            // Console.WriteLine(File.ReadAllText("errors.logs"));
+
+
+            // var books = new List<Book>
+            // {
+            //     new("Dune", "Frank Herbert", 1965),
+            //     new("Emma", "Jane Austen", 1815)
+            // };
+
+            // var options = new JsonSerializerOptions { WriteIndented = true };
+
+            // string json = JsonSerializer.Serialize(books, options);
+            // File.WriteAllText("books.json", json);
+            // Console.WriteLine(json);
+
+            // string text = File.ReadAllText("books.json");
+            // List<Book> loaded = JsonSerializer.Deserialize<List<Book>>(text) ?? new();
+
+            // foreach (var b in loaded)
+            //     Console.WriteLine($"Title: {b.Title}, Author: {b.Author}, Year: {b.Year}.");
+            
+            // Console.WriteLine($"Match: {books.SequenceEqual(loaded)}");
+            
+
+            var parcels = new[]
             {
-                new("   Asha    Rani Patil", "98765 43210"),
-                new("Ravi Kumar", null)
+              new Parcel(0.5, false),
+              new Parcel(3, true),
+              new Parcel(8, false)  
             };
 
-            var cards = contacts.Select( c => new
-            {
-                Name = c.Name.Trim(),
-                Phone = c.Phone ?? "N/A",
-                Words = c.Name.WordCount()
-            });
+            foreach (var p in parcels)
+                Console.WriteLine($"{p} -> {Fee(p)}");
+            
+            var original = parcels[0];
+            var urgent = original with { Express = true };
 
-            foreach (var card in cards)
-                Console.WriteLine($"{card.Name} | {card.Phone} | {card.Words} words");
+            Console.WriteLine($"{urgent} -> {Fee(urgent)}");
+            Console.WriteLine(original == new Parcel(0.5, false)); // True
+        }
+
+        static int Fee(Parcel parcel)
+        {
+            int baseFee = parcel.Weight switch
+            {
+              <= 0 => throw new ArgumentException("Weight must be positive"),  
+              <= 1 => 50,
+              <= 5 => 100,
+              _ => 200
+            };
+
+            return parcel.Express ? baseFee*2 : baseFee;
         }
     }
 }
